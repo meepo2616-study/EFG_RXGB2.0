@@ -1,0 +1,125 @@
+{
+  "model_name": "EFG-RXGB dam-breach parameter estimator",
+  "model_version": "1.0.0",
+  "release_date": "2026-08-08",
+  "features": [
+    "hd",
+    "hw",
+    "hb",
+    "S",
+    "Vw"
+  ],
+  "feature_units": {
+    "hd": "m",
+    "hw": "m",
+    "hb": "m",
+    "S": "m³",
+    "Vw": "m³"
+  },
+  "targets": {
+    "Qp": "m³/s",
+    "Bave": "m"
+  },
+  "development_cases": 40,
+  "empirical_relationships": {
+    "Qp": "0.16 × Vw^0.83 × S^-0.19",
+    "Bave": "0.98 × hd^-2.48 × hw^2.14 × hb^1.78"
+  },
+  "output_boundary": "Direct XGBoost and EFG-RXGB predictions are truncated at zero.",
+  "feature_ranges": {
+    "hd": {
+      "min": 2.5,
+      "max": 93.0
+    },
+    "hw": {
+      "min": 2.5,
+      "max": 77.4
+    },
+    "hb": {
+      "min": 2.5,
+      "max": 86.9
+    },
+    "S": {
+      "min": 13300.0,
+      "max": 650000000.0
+    },
+    "Vw": {
+      "min": 13300.0,
+      "max": 660000000.0
+    }
+  },
+  "feature_quantiles": {
+    "hd": {
+      "q05": 6.72,
+      "median": 18.25,
+      "q95": 71.0
+    },
+    "hw": {
+      "q05": 5.0735,
+      "median": 14.649999999999999,
+      "q95": 44.19249999999999
+    },
+    "hb": {
+      "q05": 6.72,
+      "median": 18.25,
+      "q95": 56.459999999999994
+    },
+    "S": {
+      "q05": 47785.00000000001,
+      "median": 10025000.0,
+      "q95": 362799999.99999964
+    },
+    "Vw": {
+      "q05": 47785.00000000001,
+      "median": 5130000.0,
+      "q95": 324899999.99999917
+    }
+  },
+  "models": {
+    "Qp": {
+      "direct": {
+        "file": "qp_direct_xgb.joblib",
+        "parameters": {
+          "learning_rate": 0.07,
+          "max_depth": 1,
+          "min_child_weight": 1.0,
+          "n_estimators": 300,
+          "reg_lambda": 10.0
+        }
+      },
+      "residual": {
+        "file": "qp_residual_xgb.joblib",
+        "parameters": {
+          "learning_rate": 0.03,
+          "max_depth": 2,
+          "min_child_weight": 5.0,
+          "n_estimators": 50,
+          "reg_lambda": 10.0
+        }
+      }
+    },
+    "Bave": {
+      "direct": {
+        "file": "bave_direct_xgb.joblib",
+        "parameters": {
+          "learning_rate": 0.03,
+          "max_depth": 1,
+          "min_child_weight": 5.0,
+          "n_estimators": 300,
+          "reg_lambda": 10.0
+        }
+      },
+      "residual": {
+        "file": "bave_residual_xgb.joblib",
+        "parameters": {
+          "learning_rate": 0.03,
+          "max_depth": 1,
+          "min_child_weight": 5.0,
+          "n_estimators": 50,
+          "reg_lambda": 10.0
+        }
+      }
+    }
+  },
+  "development_data_sha256": "775422931f7a7df40c56d809c855d82dd953f5f63246a1826d2825b75a98c5fd"
+}
